@@ -1,0 +1,7 @@
+.setup-dialog{max-width:min(640px,95vw);max-height:88vh;padding:22px;background:#fffcf2;color:#25231f;border:1px solid #83785f;border-radius:12px}
+.setup-dialog::backdrop{background:#171913b0}.setup-dialog h2{margin:0 40px 0 0}
+.setup-dialog [data-close]{position:absolute;right:15px;top:15px}
+.setup-dialog li{margin-bottom:8px}
+.setup-dialog form{display:grid;gap:9px}
+.setup-dialog label{display:grid;gap:3px}
+.setup-dialog input{min-width:0;padding:6px 8px}

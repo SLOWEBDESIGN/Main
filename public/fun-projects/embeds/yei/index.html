@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>YEi / Home</title>
+  <link rel="icon" type="image/png" href="icons/document.png">
+  <link rel="stylesheet" href="desktop.css">
+  
+<style>.stage{padding:0}.desktop{width:100%;height:540px;min-height:540px;border:0;border-radius:0}.yei-finder{left:170px;top:80px;width:440px;height:350px}.disk-icons{width:140px;right:0}.yei-icon{left:15px;top:70px}.menubar{font-size:12px}.app-grid{grid-template-columns:repeat(4,1fr)}.app-grid button{height:80px}.app-grid img{width:38px;height:38px}.finder-intro{padding:8px}.finder-body{padding:12px}.menu-right{display:none}.desktop-bottom{font-size:11px}.desktop-icon{min-width:0}.desktop-icons{bottom:0}@media(prefers-reduced-motion:reduce){.desktop::after{animation:none}}
+</style></head>
+<body>
+  <main class="stage">
+    <div class="desktop" id="desktop">
+      <header class="menubar">
+        <div class="menu-left"><span class="mark" aria-hidden="true">✦</span><strong>YEi</strong>
+          <button type="button" id="newSessionMenu">File</button>
+          <button type="button" id="openHistoryMenu">Edit</button>
+          <button type="button" id="openReviewMenu">Special</button>
+        </div>
+        <div class="menu-right"><span>HOME</span><time id="clock"></time></div>
+      </header>
+
+      <div class="desktop-icons" aria-label="Disk folders">
+        <button class="desktop-icon yei-icon" id="openYEi" type="button" aria-label="Open YEi">
+          <span class="yei-art"><img src="icons/document.png" alt=""><span>Y</span></span>
+          <span class="icon-caption">YEi</span>
+        </button>
+        <div class="disk-icons" id="diskIcons"></div>
+      </div>
+
+      <section class="finder yei-finder" id="yeiFinder" aria-labelledby="yeiFinderTitle">
+        <div class="titlebar"><span class="window-lines"></span><strong id="yeiFinderTitle">YEi</strong>
+          <button type="button" class="close" data-close="yeiFinder" aria-label="Close YEi">×</button></div>
+        <div class="finder-body">
+          <div class="finder-intro"><span class="finder-seal">Y</span><div><b>YEi</b><small id="finderStatus">Home archive</small></div></div>
+          <div class="app-grid" aria-label="YEi programs">
+            <button type="button" data-app="talk"><img src="icons/terminal.png" alt=""><span>Talk</span></button>
+            <button type="button" data-app="day"><img src="icons/notepad.png" alt=""><span>Day</span></button>
+            <button type="button" data-app="history"><img src="icons/notepad.png" alt=""><span>History</span></button>
+            <button type="button" data-app="sources"><img src="icons/document.png" alt=""><span>Sources</span></button>
+            <button type="button" data-app="lyrics"><img src="icons/document.png" alt=""><span>Lyrics</span></button>
+            <button type="button" data-app="review"><img src="icons/check.png" alt=""><span>Review</span></button>
+            <button type="button" data-app="settings"><img src="icons/notepad.png" alt=""><span>Settings</span></button>
+            <button type="button" data-app="upload"><img src="icons/document.png" alt=""><span>Upload more</span></button>
+          </div>
+        </div>
+        <div class="window-foot"><span id="folderCounts">8 programs</span><span>Private / disk</span></div>
+      </section>
+
+<div class="desktop-bottom"><span>YEi / Personal archive</span><span>Disk connected</span></div></div></main><script src="showcase.js"></script></body></html>

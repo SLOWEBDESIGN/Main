@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARMES Aviation · H-60</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 60%,#f8f9ef,#c6cec2);color:#202a21;font:14px system-ui;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(#2936270d 1px,transparent 1px),linear-gradient(90deg,#2936270d 1px,transparent 1px);background-size:32px 32px}
+header{position:absolute;left:5%;top:7%;letter-spacing:-.055em;font-size:clamp(16px,3vw,26px);font-weight:850;pointer-events:none}small{display:block;font:11px/2 monospace;letter-spacing:.08em}
+canvas{position:absolute;inset:0 0 40px;width:100%;height:calc(100% - 40px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+nav{display:flex;position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#fafbf4de;border:1px solid #ffffff75;box-shadow:0 6px 24px #1a26211f;padding:4px;border-radius:14px;max-width:99%}
+button{border:none;cursor:pointer;background:none;font:600 clamp(11px,1.9vw,13px) system-ui;padding:11px clamp(7px,2vw,16px);border-radius:10px;color:inherit}
+button:hover{background:#e2e5de}button[aria-pressed=true]{color:white;background:#283321}
+output{position:absolute;bottom:calc(5% + 58px);width:100%;text-align:center;pointer-events:none;font:12px monospace;text-shadow:0 0 5px white}
+</style>
+<header>ARMES AVIATION<small>H-60 / CONCEPT</small></header>
+<canvas aria-label="Black Hawk helicopter. Drag to orbit."></canvas>
+<output>Loading airframe…</output>
+<nav aria-label="Model controls" hidden>
+<button data-control="rotor">Rotors</button><button data-control="doors">Doors</button><button data-control="cut">Cutaway</button><button data-control="parts">Explode</button><button data-control="reset">Reset</button>
+</nav>
+<script src="webpack.js"></script><script src="core.js"></script><script src="renderer.js"></script>
+<script src="loaders.js"></script><script src="airframe.js"></script>
+<script>
+// The ARMES export exposes the aircraft renderer and its named camera positions in module 4799.
+const label=document.querySelector('output'), canvas=document.querySelector('canvas'),nav=document.querySelector('nav');
+nav.style.visibility='hidden';
+function fail(){label.textContent='This 3D view needs WebGL 2.'}
+try{
+self.webpackChunk_N_E.push([[9090],{},require=>{
+ const {we:Airframe,Vw:views}=require(4799), zones=require(2462).k3;
+ const help='Drag to rotate · Tap a section';
+ const model=new Airframe(canvas,{
+  ready(){label.textContent=help;nav.hidden=false;nav.style.visibility='';model.jump({...views.hero,dist:innerWidth<520?36:30});activity()},
+  select(id){model.setHighlight(id?[id]:[]);label.textContent=zones.find(zone=>zone.id===id)?.label||help},
+  error(){label.textContent='Could not load the airframe.'}
+ },{reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});
+ const fit=()=>model.resize(canvas.clientWidth,canvas.clientHeight);
+ new ResizeObserver(fit).observe(canvas);fit();model.load();
+ const actions={rotor:on=>model.setRotor(on),doors:on=>model.setDoors(on),cut:on=>model.setCutaway(on),
+  parts:on=>{model.setExplode(+on); model.flyTo({...views.profile,dist:(on?39:33)*(innerWidth<520?1.18:1)})}};
+ for(const button of nav.children){
+  const action=actions[button.dataset.control];
+  if(action)button.setAttribute('aria-pressed','false');
+  button.onclick=()=>{
+   if(action){const on=button.getAttribute('aria-pressed')!=='true';button.setAttribute('aria-pressed',on);action(on)}
+   else{
+    nav.querySelectorAll('[aria-pressed=true]').forEach(b=>b.click());
+    model.setHighlight([]);model.flyTo({...views.hero,dist:innerWidth<520?36:30});label.textContent=help;
+   }
+  }
+ }
+ let visible=true;
+ function activity(){if(model.isLoaded&&visible&&!document.hidden)model.start();else model.stop()}
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;activity()}).observe(canvas);
+ document.addEventListener('visibilitychange',activity);
+ window.addEventListener('pagehide',e=>{if(!e.persisted)model.dispose()});
+}]);
+}catch(error){fail();console.error(error)}
+</script></html>

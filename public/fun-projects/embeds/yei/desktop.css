@@ -1,0 +1,240 @@
+/* YEi portal — visual mockup pass (2026-09-28)
+   Visual-only: class names, ids, and DOM hooks are unchanged.
+   Revert: copy portal/_backup-2026-09-28-visual/desktop.css back over this file. */
+:root{
+  --ink:#141414;
+  --paper:#ffffff;
+  --face:#e2e4e1;
+  --line:#000000;
+  --teal:#1a948b;
+  --gold:#dfbd59;
+  --violet:#777182;
+  --muted:#5d6562;
+  --chicago:"Chicago",Geneva,Charcoal,Monaco,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Geneva,Chicago,Monaco,Arial,sans-serif;color:var(--ink)}
+body{background:#050505}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+
+.stage{min-height:100dvh;display:grid;place-items:center;padding:clamp(10px,3vw,36px)}
+.desktop{position:relative;width:min(1320px,100%);height:min(840px,calc(100dvh - 32px));min-height:610px;overflow:hidden;border:1px solid #aaa5ad;border-radius:5px;background-color:var(--violet);background-image:radial-gradient(#292830 22%,transparent 27%);background-size:3px 3px;box-shadow:0 18px 70px #0009}
+
+/* CRT scanlines + luminance flicker (after the kanye2049 reference) */
+.desktop::before{content:"";position:absolute;inset:0;z-index:200;pointer-events:none;
+  background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.22) 50%),
+             linear-gradient(90deg,rgba(255,0,0,.05),rgba(0,255,0,.02),rgba(0,0,255,.05));
+  background-size:100% 3px,3px 100%}
+.desktop::after{content:"";position:absolute;inset:0;z-index:201;pointer-events:none;
+  background:rgba(18,16,16,.09);opacity:0;animation:yei-flicker .18s infinite}
+@keyframes yei-flicker{
+  0%{opacity:.12}5%{opacity:.29}10%{opacity:.19}15%{opacity:.85}20%{opacity:.54}
+  25%{opacity:.43}30%{opacity:.93}35%{opacity:.84}40%{opacity:.92}45%{opacity:.26}
+  50%{opacity:.22}55%{opacity:.24}60%{opacity:.22}65%{opacity:.75}70%{opacity:.74}
+  75%{opacity:.07}80%{opacity:.11}85%{opacity:.60}90%{opacity:.35}95%{opacity:.31}100%{opacity:.15}}
+
+/* ---- menubar: classic single-line bar, white, 1px rule ---- */
+.menubar{height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;background:#fff;border-bottom:1px solid #000;font-family:var(--chicago);font-size:14px;font-weight:400;white-space:nowrap;color:#000}
+.menu-left,.menu-right{display:flex;align-items:center;gap:2px}
+.menu-left .mark{display:grid;place-items:center;width:24px;height:20px;background:#000;color:#fff;font-size:13px;line-height:1;margin-right:6px}
+.menu-left strong{font-size:14px;margin-right:8px}
+.menu-left button{background:transparent;border:0;padding:4px 10px;font-size:14px;color:#000}
+.menu-left button:hover,.menu-left button:active{background:#000;color:#fff}
+.menu-right{gap:14px;font-size:12px;font-variant-numeric:tabular-nums}
+.menu-right span{display:block;padding:2px 4px}
+
+/* ---- desktop icons ---- */
+.desktop-icons{position:absolute;inset:30px 0 31px;pointer-events:none}
+.desktop-icons button{pointer-events:auto}
+.desktop-icon{border:0;background:none;color:#fff;text-shadow:1px 1px #000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;min-width:112px;padding:9px}
+.desktop-icon img{display:block;width:62px;height:62px;object-fit:contain;image-rendering:pixelated}
+.desktop-icon .icon-caption{display:block;max-width:115px;padding:2px 4px;line-height:1.15;background:#1b1a22cc;text-align:center;overflow-wrap:anywhere}
+.desktop-icon:hover .icon-caption,.desktop-icon:focus-visible .icon-caption{background:#000;color:#fff}
+
+/* YEi launcher: the gold document icon carries the look — no extra frame */
+.yei-icon{position:absolute;left:clamp(20px,6%,100px);top:20%;width:148px;color:#fff}
+.yei-art{position:relative;display:grid;place-items:center;width:116px;height:120px}
+.yei-art img{width:100px;height:100px;filter:sepia(1) saturate(2.4) hue-rotate(345deg) brightness(1.18) contrast(1.3) drop-shadow(0 0 12px #f4da7e)}
+.yei-art>span{position:absolute;left:47px;top:44px;font-family:Georgia,serif;font-weight:900;font-size:28px;color:#073c3b;text-shadow:0 1px #f6e4a1}
+.yei-icon .icon-caption{font-family:Georgia,serif;font-size:22px;font-weight:700;padding:0 8px;background:#111111b3}
+.yei-icon.opening .yei-art{animation:invoke .43s steps(3,end)}
+@keyframes invoke{0%,38%,72%{opacity:1;filter:brightness(1)}18%,53%{opacity:.3;filter:brightness(3)}100%{opacity:1;filter:brightness(1)}}
+
+/* disk folders: staggered cluster at top-right, after the kanye2049 reference */
+.disk-icons{position:absolute;right:14px;top:38px;bottom:15px;width:262px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:94px;gap:8px;overflow:auto;align-content:start}
+.disk-icons .desktop-icon{position:static;margin:0;min-width:0;width:100%;font-size:12px}
+.disk-icons .desktop-icon img{width:52px;height:52px;filter:grayscale(1) brightness(1.5) contrast(.85)}
+
+/* ---- finder windows: classic Mac chrome ---- */
+.finder{position:absolute;background:#fff;border:1px solid #000;border-radius:3px;box-shadow:0 16px 44px rgba(0,0,0,.55);display:flex;flex-direction:column;min-width:0;color:#000}
+.yei-finder{left:clamp(180px,23%,310px);top:15%;width:min(535px,calc(100% - 350px));height:350px}
+.titlebar{position:relative;height:24px;flex:none;background:#fff;border-bottom:1px solid #000;padding:0}
+.titlebar .window-lines{position:absolute;left:5px;right:5px;top:50%;height:13px;transform:translateY(-50%);background:repeating-linear-gradient(to bottom,#fff 0 2px,#8d8d8d 2px 3px)}
+.titlebar strong{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:0 10px;font-family:var(--chicago);font-size:12px;font-weight:400;white-space:nowrap}
+.titlebar .close{position:absolute;left:7px;top:50%;transform:translateY(-50%);width:15px;height:15px;padding:0;background:#fff;border:1px solid #000;font-size:0;line-height:0}
+.titlebar .close:active{background:#000}
+.titlebar .back{position:absolute;left:28px;top:50%;transform:translateY(-50%);width:20px;height:15px;padding:0;background:#fff;border:1px solid #000;font-size:12px;line-height:1;color:#000}
+.titlebar .back:active{background:#000;color:#fff}
+.window-foot{height:24px;flex:none;border-top:1px solid #000;display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-size:10.5px;color:#333;background:#fff}
+
+.finder-body{padding:18px;display:flex;flex-direction:column;gap:18px;overflow:auto;background:#fff}
+.finder-intro{display:flex;align-items:center;gap:14px;border-bottom:1px solid #999;padding-bottom:14px}
+.finder-seal{width:48px;height:48px;display:grid;place-items:center;border:3px double #bd923e;background:#0f655f;color:#ffe293;font:700 30px Georgia,serif}
+.finder-intro div{display:flex;flex-direction:column}
+.finder-intro b{font:700 20px Georgia,serif}
+.finder-intro small{color:#4b5552;margin-top:4px}
+.app-grid{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start}
+.app-grid button{width:76px;padding:10px 4px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:6px}
+.app-grid img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}
+.app-grid span{font-size:12px;background:#fff;color:#000;padding:0 4px;text-align:center}
+.app-grid button:hover span,.app-grid button:focus-visible span{background:#000;color:#fff}
+
+.app-window{z-index:4;left:clamp(110px,18%,245px);top:9%;width:min(790px,calc(100% - 260px));height:min(685px,80%)}
+.app-toolbar{height:42px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #000;background:#fff}
+.tabs{display:flex;gap:2px;overflow:auto}
+.tabs button{border:1px solid transparent;background:none;padding:5px 10px;white-space:nowrap;font-size:13px;color:#000}
+.tabs button.active{border-color:#000;background:#000;color:#fff;font-weight:400}
+.app-toolbar>#newConversation{border:1px solid #000;background:#fff;width:24px;height:24px;font-size:17px;line-height:1;color:#000}
+.panels{min-height:0;flex:1;background:#fff}
+.panel{height:100%;min-height:0;overflow:auto;padding:15px 18px}
+.talk-panel{display:flex;flex-direction:column;padding:0}
+.conversation{flex:1;min-height:0;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px;background:#fff}
+.message{max-width:82%;border:1px solid #000;border-left:4px solid #000;padding:8px 11px;background:#fff;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5;color:#000}
+.message.user{align-self:flex-end;border-left:1px solid #000;border-right:4px solid #000;background:#f2f2f2}
+.message .who{display:block;font-size:11px;font-weight:700;color:#000;margin-bottom:4px;font-family:var(--chicago)}
+.message-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:5px;margin-top:6px}
+.message-actions button{min-width:22px;min-height:22px;border:1px solid #000;background:#fff;color:#000;font-size:12px}
+.message-actions textarea{width:100%;min-height:70px;border:1px solid #000;resize:vertical}
+.empty{color:#59635f;margin:auto;text-align:center;font:18px Georgia,serif;line-height:1.5;max-width:32ch}
+.composer{border-top:1px solid #000;padding:12px 16px;background:#fff;display:grid;gap:8px}
+.composer-top,.composer-bottom{display:flex;align-items:center;gap:9px;font-size:12px}
+.composer-top label{font-family:var(--chicago)}
+.composer-top select{background:#fff;border:1px solid #000;padding:4px;max-width:170px}
+.call-status{margin-left:auto;color:#333}
+.composer textarea{width:100%;min-height:68px;max-height:160px;resize:vertical;border:1px solid #000;background:#fff;padding:10px;font-size:14px;line-height:1.4;color:#000}
+.composer-bottom{justify-content:space-between;color:#333}
+.command{border:1px solid #000;background:#000;color:#fff;padding:6px 12px;font-size:12px;font-weight:400;font-family:var(--chicago)}
+.command:hover{background:#333}
+.command:disabled{opacity:.45;cursor:wait}
+
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #000;margin-bottom:10px;padding-bottom:8px}
+.panel-head h2{margin:0;font:400 18px var(--chicago)}
+.list{display:flex;flex-direction:column;gap:8px}
+.list-item{border-bottom:1px solid #999;padding:8px 3px;display:flex;flex-direction:column;gap:5px}
+.list-item h3{font-size:14px;margin:0}
+.list-item p{font-size:13px;line-height:1.45;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.list-item small{color:#5b6461}
+.list-item button:not(.command){align-self:flex-start;background:#fff;border:1px solid #000;padding:4px 8px;font-size:12px;color:#000}
+.list-item button:not(.command):active{background:#000;color:#fff}
+.list-actions{display:flex;gap:7px;margin-top:5px}
+.transcript-item{max-width:100%}
+.page-more{display:block;margin:12px auto;padding:6px 12px;border:1px solid #000;background:#fff;color:#000}
+.review-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.review-tools select{border:1px solid #000;background:#fff;padding:5px;max-width:155px}
+.review-tools input[type=date]{border:1px solid #000;background:#fff;padding:5px;font:inherit;max-width:155px}
+.day-summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.day-summary span{border-bottom:1px solid #777;padding:3px 2px;font-size:12px}
+.curation-dialog{width:min(440px,calc(100vw - 32px));padding:16px;border:1px solid #000;border-radius:3px;background:#fff;color:#111;box-shadow:0 16px 44px #0008}
+.curation-dialog::backdrop{background:#0009}
+.curation-dialog h3{margin:0 0 8px;font:700 16px var(--chicago)}
+.curation-dialog p{margin:0 0 18px;line-height:1.45;font-size:13px}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px}
+.dialog-actions button{border:1px solid #000;background:#fff;padding:6px 12px;font-size:12px}
+.dialog-actions .command{background:#000;color:#fff}
+.review-filters{display:flex;gap:4px;overflow:auto;margin-bottom:12px}
+.review-filters button{padding:5px 8px;border:1px solid #000;background:#fff;color:#000;font-size:12px;white-space:nowrap}
+.review-filters button.active{background:#000;color:#fff}
+.setting-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid #bbb;font-size:13px}
+.setting-row span{text-align:right;overflow-wrap:anywhere;max-width:65%}
+.setting-actions{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.setting-actions button{border:1px solid #000;background:#fff;color:#000;padding:7px 10px;font-size:12px}
+.setting-actions button:hover{background:#000;color:#fff}
+.setting-actions button:disabled{opacity:.45;cursor:default}
+.upload-panel{display:flex;flex-direction:column;gap:12px}
+.upload-panel .panel-head{margin-bottom:0}
+.upload-mode{display:flex;gap:4px;border-bottom:1px solid #000;padding-bottom:8px}
+.upload-mode button{padding:6px 12px;border:1px solid #000;background:#fff;color:#000;font-size:12px}
+.upload-mode button.active{background:#000;color:#fff}
+.upload-drop{width:100%;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed #333;background:#f4f4f4;color:#111}
+.upload-drop img{width:42px;height:42px;object-fit:contain;image-rendering:pixelated}
+.upload-drop span,.upload-file-name{font-size:12px;color:#454545}
+.upload-drop.dragging{background:#e2e4e1;outline:2px solid var(--teal);outline-offset:-4px}
+.upload-file-name{margin:0;overflow-wrap:anywhere}
+.upload-label{font:12px var(--chicago)}
+#uploadText{width:100%;min-height:220px;resize:vertical;border:1px solid #000;padding:10px;font:13px/1.5 Monaco,monospace}
+.upload-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;border-top:1px solid #000;padding-top:10px}
+.upload-actions span{font-size:12px;color:#333}
+.searchbar{display:grid;gap:7px;margin-bottom:14px;font-size:13px;font-family:var(--chicago)}
+.searchbar>div{display:flex;gap:8px}
+.searchbar input{min-width:0;flex:1;padding:7px;border:1px solid #000}
+.source-filters select{min-width:0;max-width:70%;border:1px solid #000;background:#fff;padding:6px;font-size:12px}
+.lyric-search-controls{display:grid!important;grid-template-columns:minmax(150px,1fr) minmax(0,2fr) auto;gap:8px}
+.lyric-search-controls select{min-width:0;background:#fff;border:1px solid #000;padding:7px}
+.archive-note{margin:0 0 12px;font-size:12px;color:#333}
+.lyric-results{border-top:1px solid #000}
+.lyric-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;border-bottom:1px solid #d4d4d4;padding:5px 0;font-size:12px}
+.lyric-number{color:#666;text-align:right;font-variant-numeric:tabular-nums}
+.lyric-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.archive-pagination{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border-top:1px solid #000;padding:8px 0;font-size:12px}
+.archive-pagination button{width:28px;height:28px;border:1px solid #000;background:#fff;font-size:20px;line-height:1}
+.archive-pagination button:disabled{opacity:.35;cursor:default}
+.folder-window{z-index:5;right:13%;top:17%;width:min(600px,65%);height:440px}
+.folder-content{display:grid;grid-template-columns:40% 60%;min-height:0;flex:1;background:#fff}
+.file-browser{display:flex;flex-direction:column;min-height:0;border-right:1px solid #000}
+.file-browser input{margin:7px;border:1px solid #000;padding:6px;min-width:0}
+.file-list{min-height:0;flex:1;overflow:auto;padding:7px;display:flex;flex-direction:column;align-items:stretch}
+.file-list button{text-align:left;border:0;background:none;padding:7px 5px;overflow-wrap:anywhere;font-size:12px;color:#000}
+.file-list button:hover{background:#000;color:#fff}
+.preview-wrap{display:flex;flex-direction:column;min-height:0}
+.preview-wrap pre{flex:1;min-height:0;margin:0;padding:12px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 Monaco,monospace;color:#000}
+.preview-wrap button{border:0;border-top:1px solid #000;background:#fff;padding:7px;color:#000}
+.desktop-bottom{position:absolute;bottom:0;left:0;right:0;height:31px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-top:1px solid #000;padding:0 12px;font-size:11px;font-family:var(--chicago);color:#000}
+.disk-disconnected{position:absolute;inset:30px 0 31px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;text-align:center;padding:24px}
+.disk-disconnected h1{font:400 24px var(--chicago);margin:0 0 12px}
+.disk-disconnected p{font-size:14px;margin:4px 0}
+
+@media(max-width:850px){
+  .stage{padding:0}
+  .desktop{width:100%;height:100dvh;min-height:0;border-radius:0}
+  .yei-icon{left:20px;top:18px}
+  .yei-art{transform:scale(.8);transform-origin:top left;height:95px}
+  .yei-icon .icon-caption{font-size:18px}
+  .disk-icons{right:8px;top:40px;width:158px;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .disk-icons .desktop-icon{position:static;width:100%;min-width:0}
+  .disk-icons .desktop-icon img{width:43px;height:43px}
+  .yei-finder{left:15px;top:180px;width:calc(100% - 30px);height:280px}
+  .finder-body{padding:12px;gap:12px}
+  .finder-intro{padding-bottom:8px}
+  .finder-seal{width:36px;height:36px;font-size:24px}
+  .finder-intro b{font-size:18px}
+  .app-grid button{width:88px}
+  .app-grid img{width:40px;height:40px}
+  .app-window,.folder-window{left:8px;right:8px;top:43px;width:auto;height:calc(100% - 72px)}
+  .menu-right{gap:8px}
+  .menubar{font-size:13px}
+  .menu-left button{padding:4px 6px;font-size:13px}
+  .tabs button{padding:5px 6px;font-size:12px}
+}
+@media(max-width:430px){
+  .menu-left button{display:none}
+  .disk-icons{left:0;right:0;top:445px;bottom:31px;width:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;justify-items:center;gap:5px;overflow:auto}
+  .disk-icons .desktop-icon{position:static;min-width:0;width:100%}
+  .yei-finder{top:180px}
+  .app-grid button{width:calc((100% - 8px)/3);min-width:0;padding:6px 0}
+  .app-grid img{width:36px;height:36px}
+  .app-grid span{font-size:11px}
+  .lyric-search-controls{grid-template-columns:minmax(0,1fr) auto}
+  .lyric-search-controls select{grid-column:1/-1}
+  .app-window{top:37px;height:calc(100% - 72px)}
+  .panel{padding:10px}
+  .message{max-width:92%}
+  .folder-content{grid-template-columns:45% 55%}
+  .upload-actions{align-items:stretch;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  .yei-icon.opening .yei-art{animation:none}
+  .desktop::after{animation:none;opacity:0}
+}
