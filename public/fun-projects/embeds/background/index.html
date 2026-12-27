@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Background Tab · Interactive demo</title>
+<style>
+@font-face{font-family:Instrument;src:url(../../assets/gallery.woff2)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(120deg,#aebdfb,#e2e7ff);font:500 15px Instrument,system-ui;color:#17213a;min-height:100svh;display:grid;place-items:center}
+main{width:min(92%,760px);padding-block:18px}
+header,nav,footer,section,button{display:flex;align-items:center;gap:10px}
+header{margin-bottom:15px;justify-content:space-between;padding-right:40px}
+h1{margin:0;font-size:clamp(18px,3.6vw,27px);letter-spacing:-.05em}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:12px 19px;font-weight:600}
+header button{background:#192446;color:white;border-radius:30px;font-size:14px;padding:9px 13px}
+i{display:block;width:31px;padding:3px;border-radius:12px;background:#698094}
+i:before{display:block;content:"";width:14px;height:14px;background:white;border-radius:50%;transition:transform .18s}
+[aria-pressed=true] i{background:#31be7c}[aria-pressed=true] i:before{transform:translateX(11px)}
+article{box-shadow:0 14px 35px #344f9740;background:white;border-radius:18px;overflow:hidden}
+nav{background:#e8ecf4;padding:11px 15px 0;gap:2px}
+nav:before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:#ff736e;box-shadow:17px 0 #f8bd47,34px 0 #43c173;margin-right:44px;margin-bottom:9px}
+nav button{border-radius:11px 11px 0 0;min-width:24%;justify-content:center}
+nav button[aria-pressed=true]{background:white}
+section{position:relative;isolation:isolate;height:clamp(125px,calc(100svh - 252px),420px);justify-content:center;overflow:hidden;margin:14px 14px 0;border-radius:10px}
+[hidden]{display:none!important}
+#lesson{background:linear-gradient(#363278,#db7ab0 47%,#ffa964 77%);color:white;flex-direction:column;text-shadow:0 3px 16px #49155080}
+#lesson:before{content:"";position:absolute;width:40%;aspect-ratio:1;border-radius:50%;bottom:-38%;background:#ffd475;z-index:-2}
+svg{width:150%;height:80%;position:absolute;bottom:-10px;left:-24%;z-index:-1}
+strong{font-weight:700;font-size:clamp(26px,6.5vw,64px);letter-spacing:-.055em}
+small{letter-spacing:.16em;font-size:11px;font-weight:700}
+textarea{width:100%;height:100%;border:0;padding:24px;background:#fff9ed;font:20px/1.5 Georgia;resize:none}
+footer{padding:14px 17px;gap:13px;font-size:13px;font-variant-numeric:tabular-nums}
+footer button{padding:8px;background:#182447;color:white;width:38px;height:38px;justify-content:center;border-radius:50%}
+progress{flex:1;width:20%;height:8px;accent-color:#4e45ef}
+p{text-align:center;margin:14px 0 0;font-size:14px}
+@media(max-width:470px){header{padding-right:40px}header button{font-size:12px;padding:8px}nav button{font-size:13px;padding:12px}nav:before{margin-right:38px}footer{padding:9px;gap:7px;font-size:12px}p{font-size:13px}}
+@media(max-height:520px){p{display:none}section{height:calc(100svh - 224px)}}
+</style></head><body>
+<main>
+<header><h1>Background Tab</h1><button aria-pressed="true" id="extension"><i></i><span>Enabled</span></button></header>
+<article><nav aria-label="Demo tabs"><button aria-pressed="true">▶ Video</button><button aria-pressed="false">Notes</button></nav>
+<section id="lesson"><small>THE CENTRAL COAST</small><strong>Golden hour</strong>
+<svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#7c4078" d="M0 150 Q120 40 240 145T490 90L600 110V200H0Z"/><path fill="#3c2e59" d="M0 40Q105 105 210 140T410 150L600 50V200H0Z"/><path fill="#151c40" d="M0 80Q100 100 245 180L355 165Q455 130 600 148V200H0Z"/></svg></section>
+<section id="notes" hidden><textarea aria-label="Notes" placeholder="Take notes while the video plays…"></textarea></section>
+<footer><button id="play" aria-label="Pause">Ⅱ</button><output>Playing</output><progress max="60" value="0" aria-label="Sample playback"></progress><span>0:00 / 1:00</span></footer>
+</article><p>Open Notes and watch the timer. Switch the extension off to see what changes.</p>
+</main>
+<script>
+const extension=document.querySelector('#extension'),tabs=[...document.querySelectorAll('nav button')],play=document.querySelector('#play');
+const progress=document.querySelector('progress'),statusLabel=document.querySelector('output');
+let enabled=true,onVideo=true,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,time=0;
+function update(){
+ extension.setAttribute('aria-pressed',enabled);
+ extension.querySelector('span').textContent=enabled?'Enabled':'Disabled';
+ tabs.forEach((button,i)=>button.setAttribute('aria-pressed',onVideo===(i===0)));
+ document.querySelector('#lesson').hidden=!onVideo;
+ document.querySelector('#notes').hidden=onVideo;
+ statusLabel.textContent=!playing?'Paused':(!enabled&&!onVideo)?'Tab paused':onVideo?'Playing':'Playing in background';
+ play.textContent=playing?'Ⅱ':'▶';
+ play.setAttribute('aria-label',playing?'Pause':'Play');
+}
+tabs.forEach((button,i)=>button.onclick=()=>{onVideo=i===0;update()});
+extension.onclick=()=>{enabled=!enabled;update()};
+play.onclick=()=>{playing=!playing;update()};
+setInterval(()=>{
+ if(!playing||(!onVideo&&!enabled))return;
+ time=(time+1)%600;
+ progress.value=time/10;
+ document.querySelector('footer span').textContent='0:'+String(Math.floor(time/10)).padStart(2,'0')+' / 1:00';
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+ document.querySelectorAll('path').forEach((path,i)=>path.setAttribute('transform','translate('+Math.sin(time*Math.PI/300)*(i+1)*24+' 0)'));
+},100);
+update();
+</script></body></html>

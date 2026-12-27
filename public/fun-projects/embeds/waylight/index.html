@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waylight reading sample</title>
+<meta name="description" content="Open PDFs and pasted text in a calmer local reading view. Files stay on your device and originals stay untouched.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="refinements.css">
+<script src="studio-shortcuts.js" defer></script><style>
+.reader-top{position:sticky!important;top:0!important}.reader-top .inner{width:100%;padding:10px;gap:7px;flex-wrap:wrap}.reader-top .logo{width:100%;font-size:16px}.reader-settings{padding:8px!important;gap:8px!important}.reader-settings label{font-size:10px}.reader-main{display:none!important}.document-view{padding:10px!important}.paper{padding:18px!important;margin:0!important;max-width:100%!important;min-height:0!important}.reader-hint,#new-file,#previous,#next,#page-count,#capture,.reader-settings label:has(#capture){display:none!important}.paper-name{display:none}.reader-shell{min-height:0!important}.reader-top a{pointer-events:none}
+
+.reader-top .logo{padding-right:50px}
+.reader-settings{flex-wrap:wrap}
+@media(max-width:700px){.reader-settings label:has(#text-width){display:none}}
+</style></head>
+<body class="reader-shell">
+<header class="reader-top" data-waylight-controls><div class="inner">
+  <a class="logo" href="index.html"><span class="logo-mark"></span>WAYLIGHT READER</a>
+  <button class="on" id="anchors">Anchors</button><button id="line-focus">Line focus</button>
+  <button id="line-previous" aria-label="Previous focused line">↑ line</button><button id="line-next" aria-label="Next focused line">↓ line</button>
+  <select id="font" aria-label="Reading font"><option value="default">Default font</option><option value="clear">Clear sans</option><option value="dyslexic">OpenDyslexic</option></select>
+  <span class="spacer"></span><button id="new-file">Open file</button><button id="previous">← Page</button><span class="mono" id="page-count">0 / 0</span><button id="next">Page →</button>
+</div><div class="reader-settings">
+  <label>Theme <select id="theme"><option value="light">Paper</option><option value="dark">Dark</option></select></label>
+  <label>Text <select id="text-size"><option value="18">18 px</option><option value="21">21 px</option><option value="24">24 px</option><option value="28">28 px</option></select></label>
+  <label>Width <select id="text-width"><option value="760">Comfortable</option><option value="640">Narrow</option><option value="960">Wide</option></select></label>
+  <label>Speed <select id="sensitivity"><option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select></label>
+  <label><input id="capture" type="checkbox" checked> Capture mouse</label>
+  <span class="reader-hint">Click a line. Move right. Esc or click to release.</span>
+</div></header>
+
+<main class="reader-main">
+  <section id="empty" class="drop">
+    <div class="kicker">Files stay on this device</div><h1 class="drop-title">Open a long read. Keep the original untouched.</h1>
+    <p class="muted">Choose a PDF or plain-text file, or paste text below. Waylight extracts a local reading copy. Nothing is uploaded.</p>
+    <input id="file" type="file" accept="application/pdf,text/plain,.md,.txt" hidden><button class="button" id="open-file">Choose a PDF or text file</button> <button class="button-ghost" id="sample">Try sample text</button>
+    <div id="drop" style="margin-top:18px;padding:20px;border:1px dashed var(--rule)">Drop a file here</div>
+    <textarea id="paste" placeholder="Or paste text here…"></textarea><p><button class="button-ghost" id="open-paste">Read pasted text</button></p>
+  </section>
+  <p class="reader-status" id="status">Ready. Nothing leaves your browser.</p>
+</main>
+
+<section class="document-view" id="document-view" hidden aria-label="Reading copy"></section>
+<script src="reader.js"></script>
+</body>
+</html>

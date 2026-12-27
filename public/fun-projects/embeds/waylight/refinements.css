@@ -1,0 +1,71 @@
+/* Waylight Reader chrome, the example dialog, and focus rings. Loaded after style.css on every page. */
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* Example dialog on the home page */
+#example-dialog{width:min(1100px,94vw);height:min(850px,92vh);max-height:92vh;padding:0;border:0;border-radius:20px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 40px 90px -20px rgba(31,32,28,.45)}
+#example-dialog::backdrop{background:rgba(31,32,28,.42);backdrop-filter:blur(3px)}
+.example-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px 11px 22px;border-bottom:1px solid var(--rule);font:600 15px/1 var(--sans)}
+.example-toolbar .button-ghost{min-height:36px;padding:0 14px;border-radius:10px;font-size:14px}
+#example-dialog iframe{display:block;width:100%;height:calc(100% - 59px);border:0}
+
+/* Reader */
+.reader-shell{--reader-bg:#efefea;--reader-paper:#fbf8f1;--reader-ink:#232222;background:#fff}
+.reader-shell[data-theme=dark]{--reader-bg:#0e1215;--reader-paper:#181d22;--reader-ink:#cfcdc6;color-scheme:dark;background:#0e1215}
+.reader-top{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);border-bottom:1px solid var(--rule)}
+.reader-top .inner{display:flex;align-items:center;flex-wrap:wrap;gap:8px;width:calc(100% - 36px);min-height:64px;margin:auto;padding:10px 0}
+.reader-top .logo{margin-right:10px;font-size:24px}
+.reader-top button,.reader-top select{height:36px;padding:0 12px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule-2);color:var(--ink);font:600 13px/1 var(--sans);cursor:pointer}
+.reader-top button:hover{background:var(--wash)}
+.reader-top button.on{background:var(--lime);box-shadow:inset 0 0 0 1px var(--lime-ring)}
+.reader-top button:disabled{opacity:.45;cursor:not-allowed}
+.reader-top .spacer{margin-left:auto}
+#page-count{padding:0 4px;font:12.5px/1 var(--mono);color:var(--muted)}
+.reader-settings{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:8px 18px;border-top:1px solid var(--rule);color:var(--ink-2);font:500 13px/1.4 var(--sans)}
+.reader-settings label{display:flex;align-items:center;gap:7px}
+.reader-settings select{height:30px;padding:0 8px;border:0;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule-2);color:var(--ink);font:500 13px/1 var(--sans)}
+.reader-settings input{accent-color:var(--violet)}
+.reader-hint{color:var(--violet)}
+.reader-shell[data-theme=dark] .reader-top{background:rgba(18,23,27,.96);border-color:#283036}
+.reader-shell[data-theme=dark] .reader-settings{border-color:#283036;color:#c3c6c0}
+.reader-shell[data-theme=dark] .logo{color:#f2f1ec}
+.reader-shell[data-theme=dark] .logo-mark{border-color:#f2f1ec}
+.reader-shell[data-theme=dark] .logo-mark:before,.reader-shell[data-theme=dark] .logo-mark:after{background:#12171b}
+.reader-shell[data-theme=dark] .reader-top button,.reader-shell[data-theme=dark] .reader-top select,.reader-shell[data-theme=dark] .reader-settings select{background:#1b2126;box-shadow:inset 0 0 0 1px #343d44;color:#ecebe6}
+.reader-shell[data-theme=dark] .reader-top button.on{background:var(--lime);color:var(--ink);box-shadow:none}
+.reader-shell[data-theme=dark] .reader-hint{color:#a9a3ff}
+
+.reader-main{width:calc(100% - 36px);max-width:1100px;margin:24px auto}
+.reader-main:has(#empty[hidden]){margin:8px auto}
+.drop{padding:42px 32px;border-radius:20px;background:var(--wash);box-shadow:inset 0 0 0 1px var(--rule);text-align:center}
+.drop.drag{background:var(--lime-wash);box-shadow:inset 0 0 0 2px var(--lime-deep)}
+.drop .kicker{display:inline-flex;padding:7px 13px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink-2)}
+.drop-title{max-width:18ch;margin:16px auto 12px;font:600 clamp(28px,3.4vw,44px)/1.08 var(--display);letter-spacing:-.035em;color:var(--ink)}
+.drop>p{max-width:56ch;margin:0 auto 20px;color:var(--ink-2)}
+.drop #drop{border-radius:14px;border-color:var(--rule-2)!important;color:var(--muted);background:#fff}
+.drop textarea{display:block;max-width:780px;min-height:150px;margin:18px auto 0}
+.reader-status{margin:12px 0;text-align:center;font:500 13px/1.4 var(--sans);color:var(--muted)}
+.reader-status.bad{color:var(--danger)}
+.document-view{min-height:calc(100vh - 160px);padding:30px 18px 100px;background:var(--reader-bg)}
+.paper{width:min(var(--reader-width,760px),100%);margin:0 auto 24px;padding:55px clamp(24px,6vw,80px);border-radius:6px;background:var(--reader-paper);color:var(--reader-ink);box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px -22px rgba(0,0,0,.28);scroll-margin-top:160px}
+.paper article{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--serif);font-size:var(--reader-size,21px);line-height:1.8}
+.paper-name{margin-bottom:32px;font:500 12px/1.4 var(--sans);color:var(--reader-ink);opacity:.6}
+
+@media (max-width:700px){
+  .reader-top .inner{width:calc(100% - 20px);gap:6px;padding:10px 0}
+  .reader-top .logo{width:100%;padding-bottom:4px;font-size:24px}
+  .reader-top button,.reader-top select{height:38px;padding:0 9px;font-size:12.5px}
+  .reader-top .spacer{display:none}
+  .reader-settings{gap:10px;padding:10px;font-size:12px}.reader-settings select{font-size:12px}.reader-hint{display:none}
+  .reader-main{width:calc(100% - 20px);margin:12px auto}
+  .drop{padding:24px 16px}.drop-title{font-size:28px}.drop>p{font-size:14.5px}
+  .drop .button,.drop .button-ghost{min-height:42px;padding:0 14px;font-size:14px}
+  .drop textarea{min-height:125px}.drop #drop{display:none}
+  .document-view{padding:12px 8px 100px}.paper{padding:30px 22px;scroll-margin-top:240px}
+  #example-dialog{width:96vw;height:94vh;max-height:94vh}.example-toolbar{padding:8px 10px 8px 16px;font-size:13.5px}
+  .mobile-reader #line-focus,.mobile-reader #line-previous,.mobile-reader #line-next{display:none}
+  .mobile-reader .reader-settings label:has(#sensitivity),.mobile-reader .reader-settings label:has(#capture),.mobile-reader .reader-hint{display:none}
+  .mobile-reader .reader-top .inner{display:grid;grid-template-columns:1fr 1fr}.mobile-reader .reader-top .logo{grid-column:1/-1}
+  .mobile-reader #anchors,.mobile-reader #font{min-height:48px}.mobile-reader #new-file{grid-column:1/-1}
+  .mobile-reader #previous,.mobile-reader #next,.mobile-reader #page-count{display:none}
+}
