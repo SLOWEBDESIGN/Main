@@ -540,8 +540,6 @@ html.atelier-document {
   visibility: hidden;
   transform: translateY(-22px);
 }
-.atelier[data-hero-phase="waiting"] .atelier-content,
-.atelier[data-hero-phase="waiting"] .atelier-fineprint,
 .atelier[data-hero-phase="waiting"] .atelier-howto {
   opacity: 0;
   visibility: hidden;

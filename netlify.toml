@@ -43,6 +43,51 @@
 # it, or these rules never match anything.
 # Legacy Fun Projects bookmarks must reach the reviewed showcase.
 [[redirects]]
+  from = "/fun-projects/downloads/DesktopSeasonsSetup.exe"
+  to = "https://github.com/SLOWEBDESIGN/Main/releases/download/studio-downloads-v1/DesktopSeasonsSetup.exe"
+  status = 302
+
+[[redirects]]
+  from = "/fun-projects/downloads/relay-mac.zip"
+  to = "https://github.com/SLOWEBDESIGN/Main/releases/download/studio-downloads-v1/relay-mac.zip"
+  status = 302
+
+[[redirects]]
+  from = "/fun-projects/downloads/relay-windows-source.zip"
+  to = "https://github.com/SLOWEBDESIGN/Main/releases/download/studio-downloads-v1/relay-windows-source.zip"
+  status = 302
+
+[[redirects]]
+  from = "/fun-projects/downloads/scriptorium-local-mac.zip"
+  to = "https://github.com/SLOWEBDESIGN/Main/releases/download/studio-downloads-v1/scriptorium-local-mac.zip"
+  status = 302
+
+[[redirects]]
+  from = "/fun-projects/downloads/scriptorium-sync.zip"
+  to = "https://github.com/SLOWEBDESIGN/Main/releases/download/studio-downloads-v1/scriptorium-sync.zip"
+  status = 302
+
+[[redirects]]
+  from = "/fun-projects/downloads/spotify-read-along-mac.zip"
+  to = "https://github.com/SLOWEBDESIGN/Main/releases/download/studio-downloads-v1/spotify-read-along-mac.zip"
+  status = 302
+
+[[redirects]]
+  from = "/fun-projects/downloads/terminal-christmas-tree-mac.zip"
+  to = "https://github.com/SLOWEBDESIGN/Main/releases/download/studio-downloads-v1/terminal-christmas-tree-mac.zip"
+  status = 302
+
+[[redirects]]
+  from = "/fun-projects/downloads/terminal-christmas-tree-windows.zip"
+  to = "https://github.com/SLOWEBDESIGN/Main/releases/download/studio-downloads-v1/terminal-christmas-tree-windows.zip"
+  status = 302
+
+[[redirects]]
+  from = "/fun-projects/downloads/winter-snow-mac.zip"
+  to = "https://github.com/SLOWEBDESIGN/Main/releases/download/studio-downloads-v1/winter-snow-mac.zip"
+  status = 302
+
+[[redirects]]
   from = "/projects"
   to = "/fun-projects/"
   status = 301
