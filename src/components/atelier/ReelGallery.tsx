@@ -1,138 +1,117 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, VolumeX } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize, Pause, Play, VolumeX } from "lucide-react";
 import { getReelsForBrand } from "@/src/data/reels";
 import type { BrandVariant } from "@/src/lib/schema";
-import { StepLink } from "./Step";
+import ContentDepth from "./ContentDepth";
 
-// The stack shows three cards; any more wait out of sight behind the last one.
-const STACK_SHOWN = 3;
+const gallery = new Set(["nothing-comes-back", "between-stops", "lambda-casino-night"]);
+function clock(seconds: number) {
+  return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
+}
 
-export default function ReelGallery({
-  paused,
-  reduced,
-  variant = "slowebdesign",
-}: {
-  paused: boolean;
-  reduced: boolean;
-  variant?: BrandVariant;
-}) {
-  const reels = getReelsForBrand(variant);
-  const [active, setActive] = useState(0);
-  const [manualPlaying, setManualPlaying] = useState<boolean | null>(null);
-  const [visible, setVisible] = useState(false);
-  // One video per card in the deck; only the front card plays.
-  const videos = useRef<(HTMLVideoElement | null)[]>([]);
-  const section = useRef<HTMLElement>(null);
-  const reel = reels[active];
-  const playing = visible && (manualPlaying ?? (!paused && !reduced));
+export default function ReelGallery({ reduced, variant }: {reduced: boolean; variant: BrandVariant}) {
+  const reels = getReelsForBrand(variant).filter(item => gallery.has(item.id));
+  const [index, setIndex] = useState(0);
+  const [manual, setManual] = useState<boolean | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const player = useRef<HTMLVideoElement>(null);
+  const item = reels[index];
+  const autoplay = manual ?? !reduced;
+  const multiple = reels.length > 1;
+
   useEffect(() => {
-    setManualPlaying(null);
-  }, [paused, reduced]);
+    const video = player.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && autoplay) void video.play().catch(() => setPlaying(false));
+      else video.pause();
+    }, {threshold: 0.2});
+    observer.observe(video);
+    return () => { observer.disconnect(); video.pause(); };
+  }, [autoplay, item.id]);
+
   useEffect(() => {
-    if (!section.current) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
-      { threshold: 0.15 },
-    );
-    observer.observe(section.current);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    videos.current.forEach((element, index) => {
-      if (!element) return;
-      if (index === active && playing) void element.play().catch(() => undefined);
-      else element.pause();
-    });
-  }, [playing, active]);
-  // Clicking the deck deals the next card: the current reel pauses and the next one plays.
-  const deal = () => {
-    setActive((current) => (current + 1) % reels.length);
-    setManualPlaying(true);
-  };
-  const next = reels[(active + 1) % reels.length];
-  return (
-    <section id="reels" ref={section} className="atelier-reels atelier-section">
-      <div className="atelier-section-heading">
-        <span className="atelier-kicker">MOTION & CONTENT</span>
-        <span className="atelier-kicker">
-          <VolumeX size={13} /> ORIGINAL WORK. SILENT PREVIEW.
-        </span>
-      </div>
-      <div className="atelier-reel-layout">
-        <div className="atelier-reel-copy">
-          <h2 className="atelier-reveal">Built to be seen.</h2>
-          <p>
-            A website gives the work a home. Short-form content gives people a reason to visit.
-          </p>
-          <p className="atelier-reel-sub atelier-desktop-only">
-            A cut. A color. A perfectly timed word. Vertical edits, Reels, TikTok, and campaign systems.
-          </p>
-          <div className="atelier-reel-list atelier-desktop-only" aria-label="Choose a reel">
-            {reels.map((item, i) => (
-              <button
-                type="button"
-                key={item.id}
-                aria-pressed={active === i}
-                onClick={() => setActive(i)}
-              >
-                <span>0{i + 1}</span>
-                <strong>{item.title}</strong>
-                <small>{Math.round(item.seconds)} SEC</small>
-                <Play size={13} />
+    const video = player.current;
+    if (!video) return;
+    const sync = () => { video.controls = document.fullscreenElement === video; };
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, [item.id]);
+
+  function select(i: number) {
+    const next = (i + reels.length) % reels.length;
+    if (next === index && player.current) player.current.currentTime = 0;
+    setIndex(next);
+    setTime(0);
+    setFailed(false);
+    setManual(true);
+  }
+  function toggle() {
+    const video = player.current;
+    if (!video) return;
+    if (video.paused) {
+      setManual(true);
+      if (failed) { setFailed(false); video.load(); }
+      void video.play().catch(() => setPlaying(false));
+    } else { setManual(false); video.pause(); }
+  }
+  function fullscreen() {
+    const video = player.current as (HTMLVideoElement & {webkitEnterFullscreen?: () => void}) | null;
+    if (!video) return;
+    if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    else void video.requestFullscreen?.().catch(() => { video.controls = true; });
+  }
+
+  return <>
+    <section className="cinema" id="reels">
+      <div className="cinema-glow" style={{backgroundImage: "url(" + item.poster + ")"}} aria-hidden="true"/>
+      <div className="cinema-layout studio-wrap">
+        <h1>Reels</h1>
+        <div className="cinema-stage">
+          {multiple && [-1,1].map(delta => {
+            const neighbor = reels[(index + delta + reels.length) % reels.length];
+            return <button className="cinema-wing" key={delta} type="button" onClick={() => select(index + delta)}
+              aria-label={"Show " + neighbor.title}><img src={neighbor.poster} alt=""/></button>;
+          })}
+          <div className="cinema-player">
+            <video key={item.id} ref={player} src={item.src} poster={item.poster} aria-label={item.title}
+              muted playsInline loop preload="metadata" onTimeUpdate={event => setTime(event.currentTarget.currentTime)}
+              onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)}/>
+            <button className="cinema-hit" type="button" aria-label={multiple ? "Next reel" : "Toggle playback"}
+              onClick={multiple ? () => select(index + 1) : toggle}/>
+            <div className="cinema-controls">
+              {failed && <span>Preview unavailable. Press play to retry.</span>}
+              <button type="button" aria-label={playing ? "Pause reel" : "Play reel"} onClick={toggle}>
+                {playing ? <Pause size={19} fill="currentColor"/> : <Play size={19} fill="currentColor"/>}
               </button>
-            ))}
+              <time>{clock(time)}</time>
+              <input type="range" aria-label="Reel position" min={0} max={item.seconds} step={0.05} value={Math.min(item.seconds,time)}
+                onChange={event => { if (player.current) player.current.currentTime = Number(event.target.value); }} />
+              <button type="button" aria-label="Full screen" onClick={fullscreen}><Maximize size={16}/></button>
+            </div>
           </div>
-          <div className="atelier-reel-tags atelier-desktop-only">
-            {reel.craft.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
+          <div className="cinema-nav">
+            {multiple && <button type="button" aria-label="Previous film" onClick={() => select(index - 1)}><ChevronLeft size={19}/></button>}
+            <span><VolumeX size={15}/> Silent preview</span>
+            {multiple && <button type="button" aria-label="Next film" onClick={() => select(index + 1)}><ChevronRight size={19}/></button>}
           </div>
-          <StepLink quiet className="atelier-desktop-only" href="#queue">Have something worth showing?</StepLink>
         </div>
-        <div className="atelier-reel-stage">
-          <div className="atelier-deck">
-            {reels.map((item, index) => {
-              const position = (index - active + reels.length) % reels.length;
-              const front = position === 0;
-              return (
-                <button
-                  type="button"
-                  key={item.id}
-                  className="atelier-deck-card"
-                  data-position={Math.min(position, STACK_SHOWN)}
-                  onClick={deal}
-                  tabIndex={front ? 0 : -1}
-                  aria-hidden={front ? undefined : true}
-                  aria-label={front ? `${item.title}. Show the next reel, ${next.title}` : undefined}
-                >
-                  <video
-                    ref={(element) => {
-                      videos.current[index] = element;
-                    }}
-                    src={item.src}
-                    poster={item.poster}
-                    muted
-                    loop
-                    playsInline
-                    preload={front ? "metadata" : "none"}
-                  />
-                </button>
-              );
-            })}
+        <div className="cinema-tracks">
+          <div className="cinema-list" role="group" aria-label="Choose a reel">
+            {reels.map((reel,i) => <button type="button" key={reel.id} aria-pressed={index === i} onClick={() => select(i)}>
+              <img src={reel.poster} alt=""/><strong>{reel.title}</strong><time>{clock(Math.round(reel.seconds))}</time>
+              {index === i && playing ? <span className="meter" aria-hidden="true"><i/><i/><i/><i/></span> : <Play size={15}/>}
+            </button>)}
           </div>
-          <div className="atelier-reel-controls">
-            <span>{reel.title}</span>
-            <button
-              type="button"
-              onClick={() => setManualPlaying(!playing)}
-              aria-label={playing ? "Pause reel" : "Play reel"}
-            >
-              {playing ? <Pause size={16} /> : <Play size={16} />}
-            </button>
+          <div aria-live="polite" className="cinema-notes">
+            <p>{item.summary}</p>
+            <span>{item.craft.join("  ·  ")}</span>
           </div>
-          <span className="atelier-film-label">COLOR / CUT / COMPOSITION</span>
         </div>
       </div>
     </section>
-  );
+    <ContentDepth />
+  </>;
 }

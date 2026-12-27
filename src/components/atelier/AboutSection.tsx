@@ -1,52 +1,44 @@
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { capabilities } from "@/src/data/atelier";
 
-// Web copies with all metadata stripped; the originals stay off the site.
 const photos = [
-  { src: "/media/about/ben-helicopter.jpg", alt: "Ben standing next to a helicopter on an airfield", width: 960, height: 720 },
-  { src: "/media/about/ben-desk.jpg", alt: "Ben at his desk, with a project open on a wide monitor", width: 960, height: 720 },
-  { src: "/media/about/ben-portrait.jpg", alt: "Ben, outdoors", width: 900, height: 1200 },
+  ["desk", "At my desk", "Ben at his desk with a project open on a wide monitor"],
+  ["helicopter", "At the airfield", "Ben standing next to a helicopter"],
+  ["kitchen", "Making sausage", "Ben making sausage in the kitchen with two others"],
+  ["portrait", "Out in the sun", "Ben outdoors with sunglasses on his head"],
 ];
+const src = (index: number) => "/media/about/ben-" + photos[index][0] + ".jpg";
 
-/** The person behind the studio, after the application on purpose: the work comes first. */
 export default function AboutSection({ city }: { city: string }) {
-  return (
-    <section id="about" className="atelier-about atelier-section">
-      <div className="atelier-about-card">
-        <img className="atelier-about-portrait" src="/media/about/ben-kitchen.jpg" alt="Ben in a kitchen with two others, making sausage" width={960} height={720} loading="lazy" />
-        <div className="atelier-about-head">
-          <span className="atelier-overview-label">About</span>
-          <h2>I&rsquo;m Ben.</h2>
-          <p className="atelier-statement-sm">Like a good doctor, I give second opinions, and I ask for them.</p>
-        </div>
-        <div className="atelier-about-text">
-          <p>
-            Other builders sometimes bring me their tricky cases, and when your project needs a specialist, I call one in. I&rsquo;ve
-            been building for the web for years, and went professional in spring 2026, when this studio opened.
-          </p>
-          <p className="atelier-desktop-only">
-            I work from {city}, California, with the full Adobe Creative Cloud suite, DaVinci Resolve, and Blender. The studio
-            stays small on purpose, which is why there&rsquo;s a queue.
-          </p>
-        </div>
-        <ul className="atelier-about-photos" aria-label="More photos of Ben">
-          {photos.map((photo) => (
-            <li key={photo.src}>
-              <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
-            </li>
-          ))}
-        </ul>
+  const [active, setActive] = useState(0);
+  return <section id="about">
+    <div className="studio-wrap biography">
+      <div className="biography-copy">
+        <h1>I&rsquo;m Ben.</h1>
+        <p>I design websites, cut films and build tools in {city}, California.</p>
+        <p>I started this studio in spring 2026 after years of building for the web. When you send a project in, I&rsquo;m the one who reads it and the one you&rsquo;ll work with.</p>
+        <p>Other builders bring me their tricky cases. I ask for second opinions too, and I bring in a specialist when a project needs one. Keeping the studio small is why there&rsquo;s a queue.</p>
+        <a className="studio-link" href="/projects">What I build for fun <ArrowUpRight size={18}/></a>
       </div>
-      <div className="atelier-overview atelier-desktop-only">
-        <span className="atelier-overview-label">What I bring to every project</span>
-        <dl className="atelier-bring">
-          {capabilities.map(([title, description]) => (
-            <div key={title}>
-              <dt>{title}</dt>
-              <dd>{description}</dd>
-            </div>
-          ))}
-        </dl>
+      <figure className="album">
+        <button className="album-print" type="button" aria-label="Next photo" onClick={() => setActive((active + 1) % photos.length)}>
+          <img key={active} src={src(active)} alt={photos[active][2]}/>
+          <span aria-live="polite">{photos[active][1]}</span>
+        </button>
+        <figcaption>{photos.map((photo,i) => <button type="button" key={photo[0]} aria-pressed={i === active}
+          aria-label={photo[1]} onClick={() => setActive(i)}><img src={src(i)} alt=""/></button>)}</figcaption>
+      </figure>
+    </div>
+    <div className="studio-wrap approach">
+      <div><h2>What I bring to a project</h2>
+        <p>A visitor should be able to tell what you do and take the next step without hunting for it. I start there, whether I&rsquo;m planning the first page or refining a site that&rsquo;s been live for years.</p>
+        <p>My tools include Adobe Creative Cloud, DaVinci Resolve and Blender.</p>
+        <a className="studio-link" href="/process">See my process <ArrowUpRight size={17}/></a>
       </div>
-    </section>
-  );
+      <dl>{capabilities.map(([title,description]) => <div key={title}>
+        <dt>{title}</dt><dd>{description}</dd>
+      </div>)}</dl>
+    </div>
+  </section>;
 }

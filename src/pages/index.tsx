@@ -52,7 +52,7 @@ export default function Home({ variant }: InferGetServerSidePropsType<typeof get
         <meta name="twitter:image:alt" content={`${copy.siteName}: We make the impossible possible.`} />
         <link rel="canonical" href={copy.canonical} />
       </Head>
-      <AtelierHome variant={variant} />
+      <AtelierHome variant={variant} view="home" />
     </>
   );
 }

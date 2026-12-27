@@ -9,7 +9,9 @@ import '@/src/styles/redesign.css';
 import '@/src/styles/studio.css';
 import '@/src/styles/atelier.css';
 import '@/src/styles/atelier-rework.css';
+import '@/src/styles/slo-admin.css';
 import '@/src/styles/private-visits.css';
+import '@/src/styles/studio-pages.css';
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();

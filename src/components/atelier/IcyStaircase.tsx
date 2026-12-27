@@ -37,6 +37,7 @@ type Props = {
   light: boolean;
   skipIntro: boolean;
   interactive: boolean;
+  ambientFalls: boolean;
   onState: (status: HeroStatus) => void;
   onPhase: (phase: HeroPhase) => void;
   onUnavailable: () => void;
@@ -615,6 +616,9 @@ export default function IcyStaircase(props: Props) {
     };
     const move = (event: PointerEvent) => {
       if (!settings.current.interactive) return;
+      if (event.type === "pointerdown" && event.pointerType !== "mouse" && event.target instanceof HTMLElement) {
+        event.target.setPointerCapture(event.pointerId);
+      }
       place(event);
       pointer.active = true;
     };
@@ -624,12 +628,16 @@ export default function IcyStaircase(props: Props) {
     const leave = () => {
       pointer.active = false;
     };
-    renderer.domElement.addEventListener("pointerdown", move);
-    renderer.domElement.addEventListener("pointermove", move);
-    renderer.domElement.addEventListener("pointerleave", leave);
-    renderer.domElement.addEventListener("pointerup", release);
-    renderer.domElement.addEventListener("pointercancel", leave);
+    container.addEventListener("pointerdown", move);
+    container.addEventListener("pointermove", move);
+    container.addEventListener("pointerleave", leave);
+    container.addEventListener("pointerup", release);
+    container.addEventListener("pointercancel", leave);
     window.addEventListener("blur", leave);
+
+    let secondsUntilFall = 8;
+    let ambientSlot = -1;
+    let ambientTime = 0;
 
     const project = new THREE.Vector3();
     const toScreen = (point: THREE.Vector3) => {
@@ -878,11 +886,22 @@ export default function IcyStaircase(props: Props) {
           frame.offsetY +
           camera.position.dot(up);
       const interactive = s.interactive && introDone && !staticScene;
+      if (s.ambientFalls && introDone && !staticScene) {
+        ambientTime = Math.max(0, ambientTime - dt);
+        if (state.mode === "running" && (secondsUntilFall -= dt) <= 0) {
+          const pose = runnerPose(state.progress);
+          ambientSlot = slotOf(isAirborne(state.progress) ? (pose.index + 1) % STAIR_COUNT : pose.landing);
+          ambientTime = 0.55;
+          secondsUntilFall = 9 + Math.random() * 4;
+        }
+      } else {
+        ambientTime = 0;
+      }
       let strongest = 0,
         nearest = -1;
       slots.forEach((slot, i) => {
         const c = centers[i];
-        let influence = 0;
+        let influence = i === ambientSlot && ambientTime > 0 ? 0.8 : 0;
         if (pointer.active && interactive) {
           // Distance to the column as drawn: a vertical stroke from the tread down.
           const dx = px - c.x,
@@ -918,7 +937,7 @@ export default function IcyStaircase(props: Props) {
           slot.push = 0;
           slot.speed = Math.max(0, slot.speed);
         }
-        if (!interactive) {
+        if (!interactive && (!s.ambientFalls || staticScene)) {
           slot.push = 0;
           slot.speed = 0;
         }
@@ -1172,11 +1191,11 @@ export default function IcyStaircase(props: Props) {
         "webglcontextlost",
         onContextLost
       );
-      renderer.domElement.removeEventListener("pointerdown", move);
-      renderer.domElement.removeEventListener("pointermove", move);
-      renderer.domElement.removeEventListener("pointerleave", leave);
-      renderer.domElement.removeEventListener("pointerup", release);
-      renderer.domElement.removeEventListener("pointercancel", leave);
+      container.removeEventListener("pointerdown", move);
+      container.removeEventListener("pointermove", move);
+      container.removeEventListener("pointerleave", leave);
+      container.removeEventListener("pointerup", release);
+      container.removeEventListener("pointercancel", leave);
       window.removeEventListener("blur", leave);
       const geometries = new Set<THREE.BufferGeometry>(),
         materials = new Set<THREE.Material>();
