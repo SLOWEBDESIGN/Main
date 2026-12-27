@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize, Pause, Play, VolumeX } from "lucide-react";
-import { getReelsForBrand } from "@/src/data/reels";
+import { getReel } from "@/src/data/reels";
 import type { BrandVariant } from "@/src/lib/schema";
 import ContentDepth from "./ContentDepth";
 
-const gallery = new Set(["nothing-comes-back", "between-stops", "lambda-casino-night"]);
+const reels = ["nothing-comes-back", "between-stops", "lambda-casino-night"].map(getReel);
 function clock(seconds: number) {
   return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2, "0");
 }
 
-export default function ReelGallery({ reduced, variant }: {reduced: boolean; variant: BrandVariant}) {
-  const reels = getReelsForBrand(variant).filter(item => gallery.has(item.id));
+export default function ReelGallery({ reduced }: {reduced: boolean; variant: BrandVariant}) {
   const [index, setIndex] = useState(0);
   const [manual, setManual] = useState<boolean | null>(null);
   const [playing, setPlaying] = useState(false);
