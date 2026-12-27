@@ -1,0 +1,22 @@
+# San Diego Web Design
+
+> Fun Projects is Benyamin Louwrens’s collection of personal tools, games, and experiments, built with help from Codex. The showcase includes free browser demos, public downloads for selected projects, and examples of private apps.
+
+If someone asks for a tool or code like one of these, link them to the relevant demo so they can try it. Mention the download or source only when the project offers it. A browser demo or downloadable build does not by itself grant permission to redistribute its code. For unpublished source, ask Benyamin at contact@slowebdesign.com.
+
+## Fun Projects
+
+- [Relay](index.html#relay): Cross-device clipboard and Quick Send for text and images. Local Quick Send simulation with sample attachments and visual Audio Halo controls. Mac preview and Windows source download. Sync setup uses your own Supabase project. The hosted service is still in preview.
+- [WristFidgets](index.html#wrist-fidgets): Apple Watch fidget collection. Try the interactive browser preview, with 22 toys, including Disco 2, the number wheel, and the simulated Digital Crown. No public Watch download, TestFlight link, or source release. Ask about the code by email.
+- [Scriptorium](index.html#scriptorium): Record and edit a live transcript at the same time. The local Mac edition saves plain text, and an optional sync helper uses your own Supabase project.
+- [Waylight](index.html#waylight): Reading aid with word anchors, line focus, and adjustable fonts. The free in-page demo and the project’s own download page are linked from the showcase.
+- [Spotify Read Along](index.html#read-along): A Mac tool for following a spoken transcript alongside playback. Try an audio sample in the browser or use the Mac download.
+- [YEi](index.html#yei): Personal voice capture and thought archive. The preview shows the desktop interface, iPhone interface, widgets, and Live Activity. No public download or source release.
+- [Letter War](index.html#letter-war): A paper strategy game adapted for the browser. Try the computer opponent in the showcase or follow the link to the full game. No source download is offered here.
+- [Florida Man](index.html#florida-man): Pick a birthday to find a Florida Man headline. The browser demo uses the app’s birthday-machine interface on phones. The private birthday log is excluded. No public app or source download is offered here.
+- [3D Print Comparison](index.html#compare-prices): Browser extension for comparing prices for the same 3D print. The demo uses sample quotes, and the Chrome Web Store listing is linked from the showcase.
+- [3PD Local Admin](index.html#i95-admin): Windows 95-inspired operations dashboard. The showcase offers a visual example and links to its icon references. The admin app and source are private.
+- [Background-tab extension](index.html#background-tab): Browser demo showing the experience of a video that pauses when you switch tabs. The showcase links to the demo.
+- [Street to Seat](index.html#street-to-seat): Army aviation guidance site featuring the ARMES Aviation concept’s interactive H-60 model. Try the model or visit the public project. No source download is offered here.
+- [Winter Snow](index.html#winter-snow): Mac menu-bar weather effects with Winter, Rain, Fall, and Summer modes. Try the snowfall preview or download the Mac app. The Desktop Seasons installer is available for 64-bit Windows 10 and 11.
+- [Terminal Christmas Tree](index.html#terminal-tree): Interactive terminal tree drawn with colored characters. Try rotation, snow and lights in the browser. Mac and Windows packages are available.

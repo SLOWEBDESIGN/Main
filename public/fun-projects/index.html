@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fun Projects | SLO Web Design</title>
+<meta name="description" content="Try Benyamin’s personal projects, from tiny watch toys to an interactive Black Hawk and a game that started on paper.">
+<link rel="describedby" href="llms.txt">
+<script src="site-brand.js" defer></script>
+<link rel="preload" href="assets/gallery.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="demos.css">
+</head><body>
+
+<header class="mast">
+<a href="/" class="atelier-brand" aria-label="SLO Web Design home">
+<span class="atelier-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+<span>SLO<small>WEB DESIGN</small></span></a>
+<a class="home" href="/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Back to SLO</a>
+</header>
+<main>
+<div class="toolbar">
+<h1>Fun Projects<span>.</span></h1>
+<a href="#all" class="back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg> All projects</a>
+<button class="shuffle" aria-label="Surprise me" title="Surprise me"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon die-icon"><path d="M4 5q0-2 2-2H18q2 0 2 2v14q0 2-2 2H6q-2 0-2-2ZM8 7.5v.4m8 8v.4m-4-4.5v.4M16 7.5v.4m-8 8v.4"/></svg> Surprise me</button>
+<div class="paging"><span class="position"></span><button class="prev" type="button" title="Previous project" aria-label="Previous project" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon left-icon"><path d="M15 5l-7 7 7 7"/></svg></button><button class="next" type="button" title="Next project" aria-label="Next project" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon right-icon"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+<div class="showroom">
+<article id="project-relay" class="project relay" data-name="Relay" data-id="relay" aria-labelledby="label-relay">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><div class="relay-demo">
+ <div class="relay-body">
+  <div class="halo-wheel" hidden><img src="assets/native/halo.png" alt="Relay Audio Halo">
+   <div class="eq"></div><div class="channels"></div><button class="clear-eq">Reset EQ</button>
+  </div>
+  <div class="radial">
+    <img src="assets/native/relay.png" alt="Relay Quick Send panel">
+    <textarea maxlength="120" aria-label="Sample message" placeholder="Paste here…">Meet me at the pier at 6?</textarea>
+    <div class="relay-receipt" hidden></div>
+    <button class="r-paste" aria-label="Paste sample text" title="Paste sample text"></button>
+    <button class="r-image" aria-label="Attach a sample image" title="Attach a sample image"></button>
+    <button class="r-inbox" aria-label="Toggle inbox" title="Toggle inbox"></button>
+    <button class="r-send" aria-label="Send sample" title="Send sample"></button>
+    <button class="r-season" aria-label="Season shortcut" title="Open Winter Snow"></button>
+    <button class="r-media" aria-label="Audio settings" title="Audio settings"></button>
+    <button class="r-files" aria-label="Attach a sample file" title="Attach a sample file"></button>
+    <button class="r-audio" aria-label="Toggle Audio Halo" title="Toggle Audio Halo"></button>
+  </div>
+ </div>
+ <div class="relay-menu"><button aria-pressed="true">Quick Send</button><button aria-pressed="false">Audio Halo</button></div>
+ <output aria-live="polite">Local demo</output>
+</div></div></div><div class="details"><div class="title"><h2 id="label-relay"><a href="#relay">Relay</a></h2><span>Mac, iPhone & Windows</span></div>
+<button class="like" data-project="relay" aria-label="Like Relay"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">I built Relay after one too many failed copy-and-pastes between my phone and Mac. Send a sample note, image, or file, then open Inbox to see it. Switch to Audio Halo to explore the equalizer.</div>
+<div class="project-actions"><a class="project-download platform-download" download href="downloads/relay-mac.zip" data-open-setup="relay"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon download-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><strong>Download for Mac</strong></a> <a class="project-download platform-download" download href="downloads/relay-windows-source.zip" data-open-setup="relay"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon download-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><strong>Windows source</strong></a></div><p>These earlier builds use your own Supabase project. Download for setup instructions. The Audio Halo preview is visual only.</p>
+</article>
+<article id="project-street-to-seat" class="project street-to-seat" data-name="Street to Seat" data-id="street-to-seat" aria-labelledby="label-street-to-seat">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><iframe title="ARMES Aviation H-60" data-src="embeds/armes/index.html" sandbox="allow-scripts allow-same-origin"></iframe></div>
+</div><div class="details"><div class="title"><h2 id="label-street-to-seat"><a href="#street-to-seat">Street to Seat</a></h2><span>Army aviation</span></div>
+<button class="like" data-project="street-to-seat" aria-label="Like Street to Seat"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">I built Street to Seat to explain the Army aviation test, application packet, and board. The H-60 here comes from my ARMES Aviation concept. Drag to orbit or take it apart.</div>
+<div class="project-actions"><a class="project-link" href="https://s2s-guidance.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon link-icon"><path d="M5 19 19 5M6 5h13v13"/></svg>Visit Street to Seat</a></div>
+</article>
+<article id="project-scriptorium" class="project scriptorium" data-name="Scriptorium" data-id="scriptorium" aria-labelledby="label-scriptorium">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><div class="scribe-demo">
+ <div class="library-view"><img src="assets/native/scriptorium.png" alt="Scriptorium’s Mac recording library">
+ <button class="begin">Start sample</button><button class="begin-alt" aria-label="Start transcript sample"></button></div>
+ <div class="scribe-live" hidden>
+  <div class="roman-bar"><img src="assets/native/portico.png" alt="">Scriptorium<span>Current work</span></div>
+  <header><h3>Live transcript</h3><button class="stop-sample">Pause</button></header>
+  <div class="scribe-tools"><output>00:00</output><span class="words"></span><button class="save">Save TXT</button><button class="restart">Start over</button></div>
+  <div class="scroll-paper"><textarea aria-label="Editable transcript"></textarea></div>
+  <button class="library-back">Return to library</button>
+ </div>
+</div></div></div><div class="details"><div class="title"><h2 id="label-scriptorium"><a href="#scriptorium">Scriptorium</a></h2><span>Mac</span></div>
+<button class="like" data-project="scriptorium" aria-label="Like Scriptorium"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">I wanted to fix the transcript while I was still talking. Start the sample and edit any line as the next ones come in.</div>
+<div class="project-actions"><a class="project-download platform-download" download href="downloads/scriptorium-local-mac.zip"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon download-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span><strong>Local edition for Mac</strong></span></a> <a class="project-download" download href="downloads/scriptorium-sync.zip" data-open-setup="scriptorium"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon download-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Get sync helper</a></div><p>Local edition saves TXT files on your Mac. The optional sync helper transfers finished files through your own Supabase project.</p>
+</article>
+<article id="project-waylight" class="project waylight" data-name="Waylight" data-id="waylight" aria-labelledby="label-waylight">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><div class="embed-window waylight-embed" data-native-width="800" data-native-height="640"><iframe title="Waylight interactive demo" data-src="embeds/waylight/index.html?example=1" sandbox="allow-scripts allow-same-origin allow-pointer-lock" width="800" height="640"></iframe></div></div>
+</div><div class="details"><div class="title"><h2 id="label-waylight"><a href="#waylight">Waylight</a></h2><span>Reading tools</span></div>
+<button class="like" data-project="waylight" aria-label="Like Waylight"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">I kept finishing paragraphs without taking them in. In the actual Waylight reader, try a different font, highlight word anchors, or follow one line at a time.</div>
+<div class="project-actions"><a class="project-link" href="https://waylight.netlify.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon link-icon"><path d="M5 19 19 5M6 5h13v13"/></svg>Visit Waylight</a><a class="project-download" href="https://waylight.netlify.app/#get" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon link-icon"><path d="M5 19 19 5M6 5h13v13"/></svg>Download Waylight</a></div>
+</article>
+<article id="project-letter-war" class="project letter-war" data-name="Letter War" data-id="letter-war" aria-labelledby="label-letter-war">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><div class="embed-window letter-war-embed" data-native-width="1000" data-native-height="600"><iframe title="Letter War interactive demo" data-src="embeds/letter-war/index.html" data-phone-src="embeds/letter-war/mobile.html?menu=0" sandbox="allow-scripts allow-same-origin" width="1000" height="600"></iframe></div></div>
+</div><div class="details"><div class="title"><h2 id="label-letter-war"><a href="#letter-war">Letter War</a></h2><span>Browser game</span></div>
+<button class="like" data-project="letter-war" aria-label="Like Letter War"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">My brother and I grew up playing this on paper. I made a browser version so we could keep playing, and so other people could learn the game.</div>
+<div class="project-actions"><a class="project-link" href="https://letter-war-game.netlify.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon link-icon"><path d="M5 19 19 5M6 5h13v13"/></svg>Visit Letter War</a></div>
+</article>
+<article id="project-florida-man" class="project florida-man" data-name="Florida Man" data-id="florida-man" aria-labelledby="label-florida-man">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><div class="florida-paper"><iframe title="Florida Man birthday wheels and headline tickets" data-src="embeds/florida/index.html?v=go" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div></div>
+</div><div class="details"><div class="title"><h2 id="label-florida-man"><a href="#florida-man">Florida Man</a></h2><span>iPhone</span></div>
+<button class="like" data-project="florida-man" aria-label="Like Florida Man"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">I forget birthdays. I do remember what a Florida Man did on someone’s birthday. Set the wheels to a birthday, then spin for your headline.</div>
+</article>
+<article id="project-yei" class="project yei" data-name="YEi" data-id="yei" aria-labelledby="label-yei">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><div class="format"><button aria-pressed="true">Desktop</button><button aria-pressed="false">iPhone</button></div><div class="embed-window yei-embed" data-native-width="800" data-native-height="540"><iframe title="YEi interactive demo" data-src="embeds/yei/index.html" sandbox="allow-scripts allow-same-origin" width="800" height="540"></iframe></div><div class="embed-window yei-mobile-embed" hidden data-native-width="700" data-native-height="390"><iframe title="YEi iPhone app, widgets and Live Activity" data-src="embeds/yei/mobile/index.html" width="700" height="390" sandbox="allow-scripts allow-same-origin"></iframe></div></div>
+</div><div class="details"><div class="title"><h2 id="label-yei"><a href="#yei">YEi</a></h2><span>Web & iPhone</span></div>
+<button class="like" data-project="yei" aria-label="Like YEi"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">I use YEi to catch ideas before I lose them. My phone and browser send notes to a personal archive I go through at the end of the week. Try both views here.</div>
+</article>
+<article id="project-read-along" class="project read-along" data-name="Spotify Read Along" data-id="read-along" aria-labelledby="label-read-along">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><div class="read-preview">
+<header><img src="assets/read-along-icon.png" alt="" width="36" height="36"><div><strong>Read Along</strong><small>THE HARBOR · SAMPLE EPISODE</small></div></header>
+<div class="read-tools"><button type="button" data-read-follow aria-pressed="true">FOLLOW ON</button><label>TEXT SIZE <input type="range" min="17" max="39" value="24" data-read-font></label></div>
+<ol aria-label="Episode transcript"></ol>
+<audio preload="metadata" src="assets/read-along-sample.mp3"></audio>
+<div class="read-transport"><div class="read-playback"><button type="button" data-read-seek="-10" aria-label="Back ten seconds">−10</button><button type="button" data-read-play>PLAY</button><button type="button" data-read-seek="10" aria-label="Forward ten seconds">+10</button></div><div class="read-timeline"><span data-read-time>0:00</span><input type="range" min="0" max="1" step="0.01" value="0" data-read-progress aria-label="Episode progress"><span data-read-duration>0:00</span></div></div>
+<p class="read-status" role="status">Sample audio ready to play</p></div></div>
+</div><div class="details"><div class="title"><h2 id="label-read-along"><a href="#read-along">Spotify Read Along</a></h2><span>Mac & iPhone</span></div>
+<button class="like" data-project="read-along" aria-label="Like Spotify Read Along"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">I kept losing my place in podcast transcripts. Read Along follows playback on my Mac and iPhone. Play this sample or tap a sentence to jump to it.</div>
+<div class="project-actions"><a class="project-download platform-download" download href="downloads/spotify-read-along-mac.zip"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon download-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span><strong>Download for Mac</strong></span></a></div>
+</article>
+<article id="project-compare-prices" class="project compare-prices" data-name="3D Print Comparison" data-id="compare-prices" aria-labelledby="label-compare-prices">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><div class="model-study"><canvas width="720" height="640" tabindex="0" role="img" aria-label="Sample mounting bracket. Drag or press the arrow keys to rotate."></canvas>
+ <div><strong>bracket-v3.stl</strong><span>PLA · Drag to rotate</span></div></div>
+ <div class="embed-window comparison-embed" data-native-width="420" data-native-height="800"><iframe title="3D print comparison interactive demo" data-src="embeds/comparison/index.html" sandbox="allow-scripts allow-same-origin" width="420" height="800"></iframe></div></div>
+</div><div class="details"><div class="title"><h2 id="label-compare-prices"><a href="#compare-prices">3D Print Comparison</a></h2><span>Browser extension</span></div>
+<button class="like" data-project="compare-prices" aria-label="Like 3D Print Comparison"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">I got tired of rebuilding the same quote on every printing site. This extension puts sample estimates for one model side by side so you can compare prices.</div>
+<div class="project-actions"><a class="project-download" href="https://chromewebstore.google.com/detail/3d-print-dash-compare-pri/gghonhkcepjngmpienpjjcflbppglged" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon link-icon"><path d="M5 19 19 5M6 5h13v13"/></svg>Chrome Web Store</a></div>
+</article>
+<article id="project-i95-admin" class="project i95-admin" data-name="3PD Local Admin" data-id="i95-admin" aria-labelledby="label-i95-admin">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><figure class="admin-shot crt-cutout"><img class="crt-photo" src="assets/crt-front.jpg" width="720" height="565" alt=""><div class="crt-glass"><img src="assets/admin-desktop.png" alt="Default i95 admin desktop with private counts hidden"></div><figcaption class="winter-visually-hidden">Default desktop in a Windows 95 era monitor</figcaption></figure></div>
+</div><div class="details"><div class="title"><h2 id="label-i95-admin"><a href="#i95-admin">3PD Local Admin</a></h2><span>Desktop preview</span></div>
+<button class="like" data-project="i95-admin" aria-label="Like 3PD Local Admin"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy"><p>3DPrintDash grew into a massive project. Its old admin page was ugly, crowded, and hard to navigate.</p><p>I had AI turn it into an i95 desktop: folders, windows, icons, and a taskbar. Finding things became easier immediately. My default desktop is shown here.</p></div>
+<div class="project-actions"><a class="project-link" href="https://limehawk.github.io/windows-icon-archive/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon link-icon"><path d="M5 19 19 5M6 5h13v13"/></svg>Browse Windows 95 icons</a><a class="project-link" href="https://retronprint.com/i95-windows-95-theme-for-ios/"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon link-icon"><path d="M5 19 19 5M6 5h13v13"/></svg>i95 theme by RetronPrint</a></div><p class="project-credit"><a href="https://commons.wikimedia.org/wiki/File:Tvm-md-3-prevga-monitor-front.jpg">CRT photo by Pratyeka (masked)</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</p>
+</article>
+<article id="project-winter-snow" class="project winter-snow" data-name="Winter Snow" data-id="winter-snow" aria-labelledby="label-winter-snow">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><div class="snow-preview"><img src="assets/winter-snow-desktop.png" width="1782" height="1760" loading="lazy" alt="Winter Snow on the Mac desktop">
+ <canvas class="flakes"></canvas><div data-snow-ledge><button data-snow-toggle>Start Snow</button><label>Density<input type="range" min="0" max="2" value="1" data-snow-level></label></div></div></div>
+</div><div class="details"><div class="title"><h2 id="label-winter-snow"><a href="#winter-snow">Winter Snow</a></h2><span>Winter · Summer · Rain · Fall</span></div>
+<button class="like" data-project="winter-snow" aria-label="Like Winter Snow"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">Snow drifts across your Mac and settles on open windows. The desktop app also has Summer, Rain, and Fall modes. Try the snowfall and adjust its density here.</div>
+<div class="project-actions"><a class="project-download platform-download" download href="downloads/winter-snow-mac.zip"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon download-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span><strong>Download for Mac</strong></span></a> <a class="project-download platform-download" href="downloads/DesktopSeasonsSetup.exe" download><svg viewBox="0 0 24 24" aria-hidden="true" class="icon download-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span><strong>Download for Windows</strong><small>Windows 10 and 11 · 64-bit</small></span></a></div>
+</article>
+<article id="project-terminal-tree" class="project terminal-tree" data-name="Terminal Christmas Tree" data-id="terminal-tree" aria-labelledby="label-terminal-tree">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><figure class="tree-preview"><div class="tree-chrome"><span aria-hidden="true"><i></i><i></i><i></i></span><strong>christmas_tree.py</strong><small>Terminal</small></div><div class="tree-screen"><div class="tree-live" aria-label="Animated Christmas tree made of terminal characters"></div><div class="tree-inline-keys" aria-label="Christmas tree controls"><button data-tree-key="left" aria-label="Rotate left">[←]</button><button data-tree-key="right" aria-label="Rotate right">[→]</button><button data-tree-key="spin" aria-pressed="true">[P Spin]</button><button data-tree-key="lights" aria-pressed="true">[L Lights]</button><button data-tree-key="snow" aria-pressed="true">[N Snow]</button><button data-tree-key="replay">[R Replay]</button></div><p class="tree-state" data-tree-status role="status">Loading tree…</p></div></figure></div>
+</div><div class="details"><div class="title"><h2 id="label-terminal-tree"><a href="#terminal-tree">Terminal Christmas Tree</a></h2><span>Mac & Windows</span></div>
+<button class="like" data-project="terminal-tree" aria-label="Like Terminal Christmas Tree"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">Every branch, light, and present is a terminal character. Spin the tree, turn the lights off, or let it snow.</div>
+<div class="project-actions"><a class="project-download platform-download" download href="downloads/terminal-christmas-tree-mac.zip"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon download-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span><strong>Download for Mac</strong></span></a> <a class="project-download platform-download" download href="downloads/terminal-christmas-tree-windows.zip"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon download-icon"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span><strong>Download for Windows</strong></span></a></div>
+</article>
+<article id="project-background-tab" class="project background-tab" data-name="Background Tab" data-id="background-tab" aria-labelledby="label-background-tab">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button><iframe title="Background tab simulator" data-src="embeds/background/index.html" sandbox="allow-scripts allow-same-origin"></iframe></div>
+</div><div class="details"><div class="title"><h2 id="label-background-tab"><a href="#background-tab">Background Tab</a></h2><span>Browser extension</span></div>
+<button class="like" data-project="background-tab" aria-label="Like Background Tab"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">I wanted a video to keep playing while I took notes in another tab. Switch between the tabs, then turn the extension off to compare.</div>
+<div class="project-actions"><a class="project-download" href="embeds/background/index.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon link-icon"><path d="M5 19 19 5M6 5h13v13"/></svg>Open browser demo</a></div>
+</article>
+<article id="project-wrist-fidgets" class="project wrist-fidgets" data-name="WristFidgets" data-id="wrist-fidgets" aria-labelledby="label-wrist-fidgets">
+<div class="art"><div class="stage"><button class="expand" type="button" title="Expand demo" aria-label="Expand demo" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon expand-icon"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+<div class="watch-lab">
+ <div class="watch-prop">
+  <div class="band"></div>
+  <div class="case"><button class="crown" aria-label="Digital Crown. Drag vertically, scroll or use arrow keys."></button><div class="watch-screen">
+    <canvas width="720" height="720" tabindex="0" aria-label="WristFidgets watch face"></canvas>
+  </div></div>
+ </div>
+ <div class="toy-control">
+ <div class="toy-info"><h3>Disco 2</h3><p aria-live="polite"></p></div>
+ <div class="toy-modes" role="group" aria-label="Toy collection">
+  <button>Tactile</button><button>Playful</button>
+ </div>
+ <div class="toy-grid"></div>
+ <div class="toy-nav"><button class="toy-back" type="button" title="Previous toys" aria-label="Previous toys" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon left-icon"><path d="M15 5l-7 7 7 7"/></svg></button><div></div><button class="toy-next" type="button" title="More toys" aria-label="More toys" ><svg viewBox="0 0 24 24" aria-hidden="true" class="icon right-icon"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ </div>
+</div></div>
+</div><div class="details"><div class="title"><h2 id="label-wrist-fidgets"><a href="#wrist-fidgets">WristFidgets</a></h2><span>Apple Watch</span></div>
+<button class="like" data-project="wrist-fidgets" aria-label="Like WristFidgets"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon heart-icon"><path d="M12 21C9 18 2 13.5 2 8.5 2 2.65 9 .8 12 6.3 15 .8 22 2.65 22 8.5 22 13.5 15 18 12 21Z"/></svg><span>Like</span><b></b></button>
+<span role="status" class="feedback"></span></div>
+<div class="copy">I got bored in class, so I built 22 little ways to keep my hands busy. Pick a toy, play on the watch face, or drag the crown up and down.</div>
+</article>
+</div></main><footer><p>Like a project to help me decide which code to release next.</p><a href="https://benyamin-portfolio.vercel.app/50e8f359d3067920acc65639/index.html#slo-web-design">Site status</a></footer>
+<script src="showcase.js" defer></script>
+<script src="wrist-fidgets.js" defer></script>
+<script src="project-previews.js" defer></script>
+<script src="vendor/xterm.js" defer></script>
+<script src="tree-terminal.js" defer></script>
+<dialog class="setup-dialog" data-setup="relay" aria-labelledby="relay-setup-title"><button type="button" data-close aria-label="Close setup">Close</button><h2 id="relay-setup-title">Set up Relay sync</h2>
+ <p class="setup-note">Relay sync is in preview. Use your own Supabase project. The hosted service is still being worked on.</p><ol><li>Open <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Supabase Dashboard</a>. Sign up, create a Free organization or use an existing one, then click <strong>New project</strong>. Choose the organization, name your project, set a database password and click <strong>Create new project</strong>.</li>
+ <li>In the new project, open <strong>Connect</strong> or <strong>Settings → API Keys</strong>. Copy the project URL and the <strong>publishable key</strong>. Enter them below to create this project’s setup files in your browser.</li>
+ <li>Open <strong>SQL Editor → New query</strong>, paste the generated SQL, then click <strong>Run</strong>. Use an empty project and run the generated SQL once.</li><li>On Mac, use Finder → Go → Go to Folder and open <code>~/Library/Application Support</code>. Create <strong>Relay Public</strong> there and put both <code>connection.json</code> and <code>mac-control.key</code> inside. Only put the switch key on your controlling Mac.</li><li>For the Windows source ZIP, install .NET 10 and run <code>dotnet publish Windows/Relay.Windows/Relay.Windows.csproj -c Release -r win-x64 --self-contained true</code>. In Relay, use <strong>Pair from USB</strong> to import only <code>connection.json</code>.</li></ol>
+ <form><label>Project URL<input type="url" name="projectURL" required placeholder="https://your-project.supabase.co"></label><label>Publishable key<input name="publishableKey" required autocomplete="off" placeholder="sb_publishable_…"></label><button type="submit">Generate setup files</button></form>
+ <p data-setup-status role="status"></p><div data-setup-results></div></dialog><dialog class="setup-dialog" data-setup="scriptorium"><button type="button" data-close aria-label="Close setup">Close</button><h2>Set up Scriptorium sync</h2>
+ <ol><li>Open <a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Supabase Dashboard</a>. Sign up, create a Free organization or use an existing one, then click <strong>New project</strong>. Choose the organization, name your project, set a database password and click <strong>Create new project</strong>.</li>
+ <li>In the new project, open <strong>Connect</strong> or <strong>Settings → API Keys</strong>. Copy the project URL and the <strong>publishable key</strong>. Enter them below to create this project’s setup files in your browser.</li>
+ <li>Open <strong>SQL Editor → New query</strong>, paste the generated SQL, then click <strong>Run</strong>. Use an empty project and run the generated SQL once.</li><li>Keep <code>connection.json</code> in the <code>.scriptorium-sync</code> folder in your home directory. Follow the commands in the ZIP’s README to send a finished TXT or receive synced files. The Mac recorder is the separate local-edition download.</li></ol>
+ <form><label>Project URL<input type="url" name="projectURL" required placeholder="https://your-project.supabase.co"></label><label>Publishable key<input name="publishableKey" required autocomplete="off" placeholder="sb_publishable_…"></label><button type="submit">Generate setup files</button></form>
+ <p data-setup-status role="status"></p><div data-setup-results></div></dialog><script src="setup.js" defer></script></body></html>

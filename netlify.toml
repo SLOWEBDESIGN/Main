@@ -41,6 +41,19 @@
 #
 # OWNER: add status.3dprintdash.com as a domain on this Netlify site, and point a CNAME at
 # it, or these rules never match anything.
+# Legacy Fun Projects bookmarks must reach the reviewed showcase.
+[[redirects]]
+  from = "/projects"
+  to = "/fun-projects/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/projects/"
+  to = "/fun-projects/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "https://status.3dprintdash.com/*"
   to = "/3dprintdash/:splat"
@@ -174,3 +187,31 @@
   for = "/1LhYKNpDUb9vRK95brXe/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
+
+
+# Fun Projects showcase and shared anonymous interest API
+[[redirects]]
+  from = "/fun-projects"
+  to = "/fun-projects/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/fun-projects/"
+  to = "/fun-projects/index.html"
+  status = 200
+
+[[headers]]
+  for = "/fun-projects/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/fun-projects/embeds/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'"
+
+[[headers]]
+  for = "/3dprintdash/status/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "public, max-age=0, must-revalidate"

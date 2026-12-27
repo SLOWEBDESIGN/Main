@@ -45,6 +45,7 @@
   ],
   "exclude": [
     "node_modules",
-    "**/._*"
+    "**/._*",
+    "public/fun-projects/embeds"
   ]
 }

@@ -11,10 +11,20 @@ const nextConfig = {
   experimental: {
     outputFileTracingExcludes: { '*': ['./.demo-access/**/*', './private-demos/artifacts/**/*', './private-demos/bundles/**/*'] },
   },
-  rewrites: async () => [{
-    source: '/visit/:code/content/:token/:path*',
-    destination: '/api/visit-content/:code/:token/:path*',
-  }],
+  redirects: async () => [
+    // A directory path without a trailing slash would load the gallery's assets from /.
+    { source: '/fun-projects', destination: '/fun-projects/index.html', permanent: false },
+  ],
+  rewrites: async () => [
+    {
+      source: '/visit/:code/content/:token/:path*',
+      destination: '/api/visit-content/:code/:token/:path*',
+    },
+    // Keep Netlify's clean URLs usable on Next's local server as well.
+    { source: '/wf-privacy-3cf37a0041', destination: '/wf-privacy-3cf37a0041.html' },
+    { source: '/wf-support-3cf37a0041', destination: '/wf-support-3cf37a0041.html' },
+    { source: '/1LhYKNpDUb9vRK95brXe', destination: '/1LhYKNpDUb9vRK95brXe/index.html' },
+  ],
   headers: async () => {
     return [
       {

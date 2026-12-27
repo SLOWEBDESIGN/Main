@@ -36,7 +36,7 @@ export default function Legacy({ variant }: InferGetServerSidePropsType<typeof g
       <main {...viewOnly}>
         <Header variant={variant} />
         <Hero variant={variant} />
-        <Services />
+        <Services variant={variant} />
         <WebsiteComparison />
         <Process />
         <Footer variant={variant} />

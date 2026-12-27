@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { getBrandCopy, type BrandVariant } from '@/src/lib/schema';
 import {
   RefreshCw,
   Code2,
@@ -18,7 +19,7 @@ interface ServiceCard {
   description: string;
 }
 
-const services: ServiceCard[] = [
+const getServices = (city: string): ServiceCard[] => [
   {
     id: '1',
     icon: <RefreshCw className="w-8 h-8" />,
@@ -35,7 +36,7 @@ const services: ServiceCard[] = [
     id: '3',
     icon: <MapPin className="w-8 h-8" />,
     title: 'Local Business Websites',
-    description: 'Specialized websites for San Luis Obispo and California businesses focused on local SEO.',
+    description: `Specialized websites for ${city} and California businesses focused on local SEO.`,
   },
   {
     id: '4',
@@ -57,7 +58,8 @@ const services: ServiceCard[] = [
   },
 ];
 
-export const Services: React.FC = () => {
+export const Services: React.FC<{ variant?: BrandVariant }> = ({ variant = 'slowebdesign' }) => {
+  const services = getServices(getBrandCopy(variant).city);
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
